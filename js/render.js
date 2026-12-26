@@ -171,22 +171,30 @@ const cuts = {
   },
 };
 
+/** How big a flying flag is, next to a flat one: the rest is room to wave in */
+export const FLYING_SIZE = 0.86;
+
 /** Draws a finished flag as if it's flying from a pole on its left */
 export function drawFlying(canvas, flag, seconds) {
   const context = canvas.getContext("2d");
   const { width, height } = canvas;
+  const flagWidth = Math.round(width * FLYING_SIZE);
+  const flagHeight = height * FLYING_SIZE;
+  const left = Math.round((width - flagWidth) / 2);
+  const room = (height - flagHeight) / 2;
   const strip = 4;
-  const drop = height * 0.07;
   context.clearRect(0, 0, width, height);
-  for (let x = 0; x < width; x += strip) {
-    const along = x / width;
+  for (let x = 0; x < flagWidth; x += strip) {
+    const across = Math.min(strip, flagWidth - x);
+    const along = x / flagWidth;
     const phase = along * TAU * 1.4 - seconds * 3.5;
     // It's held still at the pole, and moves most at the other end
     const loose = Math.min(1, along * 1.6);
-    const y = drop + Math.sin(phase) * drop * loose;
-    context.drawImage(flag, x, 0, strip, height, x, y, strip, height - drop * 2);
+    const y = room + Math.sin(phase) * room * loose;
+    const from = along * flag.width;
+    context.drawImage(flag, from, 0, (across / flagWidth) * flag.width, flag.height, left + x, y, across, flagHeight);
     const light = Math.cos(phase) * loose;
     context.fillStyle = light > 0 ? `rgb(255 255 255 / ${light * 0.18})` : `rgb(0 0 0 / ${-light * 0.22})`;
-    context.fillRect(x, y, strip, height - drop * 2);
+    context.fillRect(left + x, y, across, flagHeight);
   }
 }

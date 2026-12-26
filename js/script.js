@@ -1,6 +1,6 @@
 import { flags } from "./flags.js";
 import { blendLooks, cutLooks, fromHash, randomFlags, randomLook, startingMix, toHash } from "./mix.js";
-import { drawFlying, drawMix } from "./render.js";
+import { drawFlying, drawMix, FLYING_SIZE } from "./render.js";
 
 const $ = (id) => document.getElementById(id);
 const names = new Map(flags.map((flag) => [flag.id, flag.name]));
@@ -41,7 +41,8 @@ function loadPicture(id) {
 // ── Drawing ─────────────────────────────────────────────────────────────────
 
 let ready = [];
-let frame = 0;
+let drawFrame = 0;
+let flyFrame = 0;
 let previewTimer = 0;
 let linkTimer = 0;
 
@@ -63,7 +64,8 @@ async function update(changes, { link = true } = {}) {
       ready = loaded;
     } catch {
       toast("couldn't load that flag, sorry: try it again", "danger");
-      if (wanted === mix.flags) update({ flags: wanted.filter((id) => pictures.has(id)) });
+      // Someone's link stays as it is, so that reloading can try again
+      if (wanted === mix.flags) update({ flags: wanted.filter((id) => pictures.has(id)) }, { link });
       return;
     }
   }
@@ -71,8 +73,8 @@ async function update(changes, { link = true } = {}) {
 }
 
 function redraw() {
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(() => {
+  cancelAnimationFrame(drawFrame);
+  drawFrame = requestAnimationFrame(() => {
     drawMix(flat, ready, mix);
     showStage();
   });
@@ -81,12 +83,14 @@ function redraw() {
 }
 
 function showStage() {
+  cancelAnimationFrame(flyFrame);
   if ($("wave").checked && ready.length) {
     const fly = (now) => {
       drawFlying(stage, flat, now / 1000);
-      frame = requestAnimationFrame(fly);
+      flyFrame = requestAnimationFrame(fly);
     };
-    frame = requestAnimationFrame(fly);
+    // Straight away, or it would never be drawn while you're dragging
+    fly(performance.now());
   } else {
     const context = stage.getContext("2d");
     context.clearRect(0, 0, stage.width, stage.height);
@@ -250,7 +254,9 @@ let drag = null;
 /** Where the pointer is on the flag, from 0 to 1 each way */
 function pointerAt(event) {
   const box = stage.getBoundingClientRect();
-  const within = (value) => Math.round(Math.min(Math.max(value, 0), 1) * 100) / 100;
+  // A flying flag is a little smaller than the box it's in
+  const size = $("wave").checked ? FLYING_SIZE : 1;
+  const within = (value) => Math.round(Math.min(Math.max((value - 0.5) / size + 0.5, 0), 1) * 100) / 100;
   return {
     x: within((event.clientX - box.left) / box.width),
     y: within((event.clientY - box.top) / box.height),
@@ -294,12 +300,22 @@ $("link").addEventListener("click", async () => {
   }
 });
 
-$("download").addEventListener("click", () => {
+$("download").addEventListener("click", async () => {
+  // As it was when you pressed the button, once its flags have loaded
+  const wanted = mix;
+  let loaded;
+  try {
+    loaded = await Promise.all(wanted.flags.map(loadPicture));
+  } catch {
+    toast("couldn't load all the flags, sorry: try it again", "danger");
+    return;
+  }
+
   const canvas = document.createElement("canvas");
   canvas.width = 3000;
   canvas.height = 1800;
-  drawMix(canvas, ready, mix);
-  const name = mix.flags.length > 4 ? "personal" : mix.flags.join("-");
+  drawMix(canvas, loaded, wanted);
+  const name = wanted.flags.length > 4 ? "personal" : wanted.flags.join("-");
   canvas.toBlob((blob) => {
     if (!blob) {
       toast("couldn't make the picture, sorry", "danger");
