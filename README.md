@@ -2,6 +2,8 @@
 
 Mix pride flags into one that's all yours, at [druewilding.com/prideflags](https://www.druewilding.com/prideflags/).
 
+![A wall of mixed pride flags, with the title Personal Pride Flags](og-image.png)
+
 - **Split** them side by side, stacked, diagonally or at any angle, or into waves, zigzags, rings or a pie. Drag the big flag to turn the split, or to move the middle.
 - **Blend** them on top of each other, in 15 ways.
 - **Fly it**, to see it wave.
