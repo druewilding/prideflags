@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/druewilding/prideflags/compare/v1.0.0...v1.1.0) (2026-12-26)
+
+
+### Features
+
+* Redesign with klods-css, with splitting, flying, downloading and sharing flags ([#8](https://github.com/druewilding/prideflags/issues/8)) ([537600b](https://github.com/druewilding/prideflags/commit/537600be58e660fb9e1da33c3ec543e54c68cda2))
+
 ## 1.0.0 (2026-12-26)
 
 
