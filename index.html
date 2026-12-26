@@ -49,22 +49,25 @@
             <p id="none" class="klods-muted" hidden>No flag here by that name.</p>
           </section>
 
-          <div class="maker__flag">
+          <section class="maker__flag" aria-label="your flag">
+            <div class="bar">
+              <h2 id="name" class="bar__name" aria-live="polite"></h2>
+              <button id="clear" class="klods-button klods-button--ghost klods-button--sm" type="button">
+                start again
+              </button>
+              <label class="klods-switch">
+                <input id="wave" class="klods-switch__input" type="checkbox" role="switch" />
+                <span class="klods-switch__track"></span>
+                <span class="klods-switch__label">fly it</span>
+              </label>
+            </div>
+
             <div class="stage">
               <canvas id="stage" class="stage__flag" width="1000" height="600" role="img"></canvas>
               <p id="empty" class="stage__empty klods-muted" hidden>pick a flag to start</p>
             </div>
 
-            <section class="controls" aria-label="your flag">
-              <div class="klods-spread">
-                <h2 id="name" class="controls__name" aria-live="polite"></h2>
-                <label class="klods-switch">
-                  <input id="wave" class="klods-switch__input" type="checkbox" role="switch" />
-                  <span class="klods-switch__track"></span>
-                  <span class="klods-switch__label">fly it</span>
-                </label>
-              </div>
-
+            <div class="controls">
               <ol id="picked" class="picked" aria-label="flags in your mix, in order"></ol>
 
               <div class="klods-cluster klods-cluster--gap-2">
@@ -72,7 +75,6 @@
                 <button id="link" class="klods-button" type="button">copy link</button>
                 <button id="remix" class="klods-button" type="button">remix the look</button>
                 <button id="surprise" class="klods-button klods-button--ghost" type="button">surprise me</button>
-                <button id="clear" class="klods-button klods-button--ghost" type="button">start again</button>
               </div>
 
               <div class="klods-segmented" role="radiogroup" aria-label="how to mix them">
@@ -107,8 +109,8 @@
               <div id="blend-controls" class="controls__mode" hidden>
                 <div id="blends" class="looks" role="group" aria-label="ways to blend"></div>
               </div>
-            </section>
-          </div>
+            </div>
+          </section>
         </div>
       </main>
 

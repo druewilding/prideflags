@@ -61,6 +61,39 @@
   display: contents;
 }
 
+/* What you've made, above the flag itself */
+.bar {
+  order: -2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--klods-space-2) var(--klods-space-4);
+  margin-bottom: var(--klods-space-2);
+}
+
+.bar__name {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-size: var(--klods-font-size-xl);
+  line-height: var(--klods-line-height-tight);
+}
+
+/* No room for all three on a phone: the name gets its own line */
+@media (max-width: 40rem) {
+  .bar {
+    justify-content: space-between;
+  }
+
+  .bar__name {
+    flex-basis: 100%;
+  }
+
+  /* In line with the name, as its own edge doesn't show */
+  .bar .klods-button {
+    margin-left: calc(-1 * var(--klods-space-3));
+  }
+}
+
 .stage {
   order: -1;
   position: sticky;
@@ -134,12 +167,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--klods-space-4);
-}
-
-.controls__name {
-  margin: 0;
-  font-size: var(--klods-font-size-xl);
-  line-height: var(--klods-line-height-tight);
 }
 
 .controls__hint {
