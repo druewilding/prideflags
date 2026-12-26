@@ -34,6 +34,21 @@
         </header>
 
         <div class="maker">
+          <section class="maker__pick" aria-labelledby="pick-title">
+            <div class="klods-spread pick__bar">
+              <h2 id="pick-title" class="pick__title">Pick your flags</h2>
+              <input
+                id="search"
+                class="klods-input pick__search"
+                type="search"
+                placeholder="find a flag"
+                aria-label="find a flag"
+              />
+            </div>
+            <ul id="flags" class="flags"></ul>
+            <p id="none" class="klods-muted" hidden>No flag here by that name.</p>
+          </section>
+
           <div class="maker__flag">
             <div class="stage">
               <canvas id="stage" class="stage__flag" width="1000" height="600" role="img"></canvas>
@@ -94,21 +109,6 @@
               </div>
             </section>
           </div>
-
-          <section class="maker__pick" aria-labelledby="pick-title">
-            <div class="klods-spread pick__bar">
-              <h2 id="pick-title" class="pick__title">Pick your flags</h2>
-              <input
-                id="search"
-                class="klods-input pick__search"
-                type="search"
-                placeholder="find a flag"
-                aria-label="find a flag"
-              />
-            </div>
-            <ul id="flags" class="flags"></ul>
-            <p id="none" class="klods-muted" hidden>No flag here by that name.</p>
-          </section>
         </div>
       </main>
 
