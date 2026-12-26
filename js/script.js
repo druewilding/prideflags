@@ -245,6 +245,8 @@ $("search").addEventListener("input", (event) => {
     if (match) found++;
   }
   $("none").hidden = found > 0;
+  // Six fit without swiping, even on the smallest phone
+  $("more").hidden = found <= 6;
 });
 
 // ── Dragging the big flag ───────────────────────────────────────────────────

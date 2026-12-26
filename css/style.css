@@ -78,8 +78,8 @@
   line-height: var(--klods-line-height-tight);
 }
 
-/* No room for all three on a phone: the name gets its own line */
-@media (max-width: 40rem) {
+/* No room for all three when it's narrow: the name gets its own line */
+@media (max-width: 56rem) {
   .bar {
     justify-content: space-between;
   }
@@ -107,12 +107,13 @@
   margin-block: var(--klods-space-3) var(--klods-space-6);
 }
 
-@media (min-width: 60rem) {
+/* Wider: the flags to pick go down the left. Both columns are as tall as the
+   taller one, so your flag can stay in view all the way down. */
+@media (min-width: 40rem) {
   .maker {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--klods-space-6);
-    align-items: start;
+    gap: var(--klods-space-5);
   }
 
   .maker__flag {
@@ -235,7 +236,7 @@
 .looks,
 .flags {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(6.25rem, 45%), 1fr));
   gap: var(--klods-space-1);
   margin: 0;
   padding: 0;
@@ -305,33 +306,66 @@
 }
 
 .pick__bar {
+  flex-wrap: wrap;
   margin-bottom: var(--klods-space-3);
 }
 
 .pick__title {
   margin: 0;
+  white-space: nowrap;
   font-size: var(--klods-font-size-xl);
 }
 
 .pick__search {
-  width: 12rem;
+  flex: 1 1 7rem;
+  width: 7rem;
+  max-width: 14rem;
 }
 
-/* On a phone, the flags are two rows to swipe through */
-@media (max-width: 59.99rem) {
+.flags__hint {
+  display: none;
+}
+
+/* On a phone, the flags are two rows to swipe through. As many as fit are
+   shown whole, and swiping stops at a whole one, so none are ever cut off. */
+@media (max-width: 39.99rem) {
   .flags {
+    --across: 3;
     grid-template-rows: repeat(2, auto);
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 6.25rem;
+    grid-auto-columns: calc((100% - (var(--across) - 1) * var(--klods-space-1)) / var(--across));
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    padding-bottom: var(--klods-space-2);
+    scroll-snap-type: x mandatory;
+  }
+
+  .flags > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .flags__hint {
+    display: block;
+    margin: var(--klods-space-1) 0 0;
+    text-align: right;
   }
 
   .maker__pick {
     min-width: 0;
     margin-top: var(--klods-space-3);
+  }
+}
+
+@media (min-width: 29rem) and (max-width: 39.99rem) {
+  .flags {
+    --across: 4;
+  }
+}
+
+@media (min-width: 35rem) and (max-width: 39.99rem) {
+  .flags {
+    --across: 5;
   }
 }
 
