@@ -1,231 +1,388 @@
-* {
-  font-family: sans-serif;
+/* A bright pink, in light and dark, and the whole width of the screen */
+:root {
+  --klods-content-max: 90rem;
+  --klods-color-accent: light-dark(#c2185b, #ff9ac6);
+  --klods-color-accent-fg: light-dark(#ffffff, #3a0018);
 }
 
-body {
-  padding: 1em;
-  background-color: #eee;
+/* klods components set their own display, which would beat the hidden attribute */
+[hidden] {
+  display: none !important;
 }
 
-h1 {
+/* ── Title ──────────────────────────────────────────────────────────────── */
+
+.intro {
+  margin-bottom: var(--klods-space-5);
   text-align: center;
 }
 
+/* Only as wide as the words, so the ribbon below can match them */
+.intro__title {
+  width: fit-content;
+  margin: 0 auto;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: var(--klods-line-height-tight);
+  letter-spacing: -0.03em;
+}
+
+.intro__title::after {
+  content: "";
+  display: block;
+  height: 0.5rem;
+  margin-top: var(--klods-space-3);
+  border-radius: var(--klods-radius-pill);
+  background: linear-gradient(
+    90deg,
+    #e40303 0 16.6%,
+    #ff8c00 0 33.3%,
+    #ffed00 0 50%,
+    #008026 0 66.6%,
+    #004dff 0 83.3%,
+    #750787 0
+  );
+}
+
+.intro .klods-lead {
+  margin: var(--klods-space-3) 0 0;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+
+.maker {
+  display: flex;
+  flex-direction: column;
+}
+
+/* On a phone, your flag stays at the top while everything scrolls below it.
+   For it to stick all the way down, it has to be a child of .maker as far as
+   layout goes, so the element between them steps aside. */
+.maker__flag {
+  display: contents;
+}
+
+/* What you've made, above the flag itself */
+.bar {
+  order: -2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--klods-space-2) var(--klods-space-4);
+  margin-bottom: var(--klods-space-2);
+}
+
+.bar__name {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-size: var(--klods-font-size-xl);
+  line-height: var(--klods-line-height-tight);
+}
+
+/* No room for all three when it's narrow: the name gets its own line */
+@media (max-width: 56rem) {
+  .bar {
+    justify-content: space-between;
+  }
+
+  .bar__name {
+    flex-basis: 100%;
+  }
+
+  /* In line with the name, as its own edge doesn't show */
+  .bar .klods-button {
+    margin-left: calc(-1 * var(--klods-space-3));
+  }
+}
+
+.stage {
+  order: -1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--klods-space-2);
+  background: var(--klods-color-bg);
+}
+
+.controls {
+  margin-block: var(--klods-space-3) var(--klods-space-6);
+}
+
+/* Wider: the flags to pick go down the left. Both columns are as tall as the
+   taller one, so your flag can stay in view all the way down. */
+@media (min-width: 40rem) {
+  .maker {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--klods-space-5);
+  }
+
+  .maker__flag {
+    display: block;
+  }
+
+  .stage {
+    padding-top: 0;
+  }
+}
+
+/* ── The big flag ───────────────────────────────────────────────────────── */
+
+.stage__flag {
+  display: block;
+  width: 100%;
+  max-width: calc(55vh * 5 / 3);
+  margin-inline: auto;
+  aspect-ratio: 5 / 3;
+  border-radius: var(--klods-radius-md);
+  box-shadow: var(--klods-shadow-lg);
+}
+
+/* Its edges move, so a box around it would look wrong */
+.stage__flag[data-flying] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stage__flag[data-draggable] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage__flag[data-draggable]:active {
+  cursor: grabbing;
+}
+
+.stage__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: var(--klods-font-size-lg);
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+.controls,
+.controls__mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--klods-space-4);
+}
+
+.controls__hint {
+  margin: 0;
+}
+
+.picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--klods-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picked:empty {
+  display: none;
+}
+
+.picked__flag {
+  display: flex;
+  align-items: center;
+  gap: var(--klods-space-1);
+  padding: var(--klods-space-1);
+  padding-left: var(--klods-space-2);
+  border: 1px solid var(--klods-color-border);
+  border-radius: var(--klods-radius-pill);
+  background: var(--klods-color-surface);
+  font-size: var(--klods-font-size-sm);
+}
+
+.picked__flag img {
+  width: 30px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.picked__flag button {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.picked__flag button:hover {
+  background: var(--klods-color-surface-2);
+}
+
+.sliders input {
+  accent-color: var(--klods-color-accent);
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--klods-space-4);
+}
+
+/* ── Flags and looks to pick from ───────────────────────────────────────── */
+
+.looks,
+.flags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(6.25rem, 45%), 1fr));
+  gap: var(--klods-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.look,
 .flag {
-  width: 120px;
-  height: 72px;
-  background-size: 120px 72px;
-  background-position: center;
-  background-color: rgba(255, 255, 255, 0.6);
-  background-blend-mode: lighten;
-  float: left;
-  margin: 0.5em;
-  border: 5px solid white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--klods-space-1);
+  width: 100%;
+  padding: var(--klods-space-2);
+  border: 2px solid transparent;
+  border-radius: var(--klods-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--klods-font-size-sm);
   cursor: pointer;
-  color: white;
-  text-align: center;
-  vertical-align: bottom;
-  font-weight: bold;
-  font-size: 1.1em;
-  text-shadow: 0 0 2px black;
+  transition:
+    background var(--klods-transition),
+    border-color var(--klods-transition);
 }
 
-.flag.selected {
-  box-shadow: 0 0 10px black;
-  background-blend-mode: normal;
-  border-color: black;
+.look canvas,
+.flag__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  border-radius: var(--klods-radius-sm);
+  box-shadow: 0 0 0 1px var(--klods-color-border);
+  transition: transform var(--klods-transition);
 }
 
-fieldset {
-  clear: left;
-  margin-bottom: 1em;
-  border: 1px solid lightgray;
-  background-color: #f8f8f8;
+.look:hover,
+.flag:hover {
+  background: var(--klods-color-surface-2);
 }
 
-legend {
-  background-color: lightgray;
-  padding: 0.5em;
-  font-weight: bold;
+.look[aria-pressed="true"],
+.flag[aria-pressed="true"] {
+  border-color: var(--klods-color-accent);
+  background: var(--klods-color-surface);
 }
 
-label {
-  margin: 0.5em;
+/* So it isn't only colour that says which are picked */
+.look[aria-pressed="true"] span::before,
+.flag[aria-pressed="true"] span::before {
+  content: "✓ ";
+}
+
+.look:focus-visible,
+.flag:focus-visible,
+.picked__flag button:focus-visible {
+  outline: 2px solid var(--klods-color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .look:hover canvas,
+  .flag:hover .flag__picture {
+    transform: scale(1.05);
+  }
+}
+
+.pick__bar {
+  flex-wrap: wrap;
+  margin-bottom: var(--klods-space-3);
+}
+
+.pick__title {
+  margin: 0;
   white-space: nowrap;
-  width: 8em;
-  display: inline-block;
-  cursor: pointer;
+  font-size: var(--klods-font-size-xl);
 }
 
-label input {
-  margin-right: 1em;
+.pick__search {
+  flex: 1 1 7rem;
+  width: 7rem;
+  max-width: 14rem;
 }
 
-#result {
-  width: 600px;
-  height: 360px;
-  background-size: 600px 360px;
-  background-position: center;
-  clear: left;
-  margin: 2em auto;
-  border: 5px solid white;
-  box-shadow: 0 0 10px #888;
-  background-blend-mode: screen;
+.flags__hint {
+  display: none;
 }
 
-#flagname {
-  clear: left;
-  font-size: 1.5em;
-  font-weight: bold;
-  text-align: center;
+/* On a phone, the flags are two rows to swipe through. As many as fit are
+   shown whole, and swiping stops at a whole one, so none are ever cut off. */
+@media (max-width: 39.99rem) {
+  .flags {
+    --across: 3;
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--across) - 1) * var(--klods-space-1)) / var(--across));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .flags > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .flags__hint {
+    display: block;
+    margin: var(--klods-space-1) 0 0;
+    text-align: right;
+  }
+
+  .maker__pick {
+    min-width: 0;
+    margin-top: var(--klods-space-3);
+  }
 }
 
-#abrosexual {
-  background-image: url(../img/abrosexual.png);
-}
-#uni-ace {
-  background-image: url(../img/uni-ace.png);
-}
-#achillean {
-  background-image: url(../img/achillean.png);
-}
-#agender {
-  background-image: url(../img/agender.png);
-}
-#ally {
-  background-image: url(../img/ally.png);
-}
-#almondsexual {
-  background-image: url(../img/almondsexual.png);
-}
-#aroace {
-  background-image: url(../img/aroace.png);
-}
-#aromantic {
-  background-image: url(../img/aromantic.png);
-}
-#asexual {
-  background-image: url(../img/asexual.png);
-}
-#bear {
-  background-image: url(../img/bear.png);
-}
-#berrisexual {
-  background-image: url(../img/berrisexual.png);
-}
-#bigender {
-  background-image: url(../img/bigender.png);
-}
-#bisexual {
-  background-image: url(../img/bisexual.png);
-}
-#demiboy {
-  background-image: url(../img/demiboy.png);
-}
-#demigender {
-  background-image: url(../img/demigender.png);
-}
-#demigirl {
-  background-image: url(../img/demigirl.png);
-}
-#demiromantic {
-  background-image: url(../img/demiromantic.png);
-}
-#demisexual {
-  background-image: url(../img/demisexual.png);
-}
-#elsegender {
-  background-image: url(../img/elsegender.png);
-}
-#gay-men {
-  background-image: url(../img/gay-men.png);
-}
-#genderfae {
-  background-image: url(../img/genderfae.png);
-}
-#genderfaun {
-  background-image: url(../img/genderfaun.png);
-}
-#genderflor {
-  background-image: url(../img/genderflor.png);
-}
-#genderfluid {
-  background-image: url(../img/genderfluid.png);
-}
-#genderflux {
-  background-image: url(../img/genderflux.png);
-}
-#genderqueer {
-  background-image: url(../img/genderqueer.png);
-}
-#grayromantic {
-  background-image: url(../img/grayromantic.png);
-}
-#graysexual {
-  background-image: url(../img/graysexual.png);
-}
-#inclusive {
-  background-image: url(../img/inclusive.png);
-}
-#intersex {
-  background-image: url(../img/intersex.png);
-}
-#leather {
-  background-image: url(../img/leather.png);
-}
-#lesbian {
-  background-image: url(../img/lesbian.png);
-}
-#LGBT {
-  background-image: url(../img/LGBT.png);
-}
-#neptunic {
-  background-image: url(../img/neptunic.png);
-}
-#non-binary {
-  background-image: url(../img/non-binary.png);
-}
-#omnisexual {
-  background-image: url(../img/omnisexual.png);
-}
-#pangender {
-  background-image: url(../img/pangender.png);
-}
-#pansexual {
-  background-image: url(../img/pansexual.png);
-}
-#polyamorous {
-  background-image: url(../img/polyamorous.png);
-}
-#polysexual {
-  background-image: url(../img/polysexual.png);
-}
-#progress {
-  background-image: url(../img/progress.png);
-}
-#queer {
-  background-image: url(../img/queer.png);
-}
-#questioning {
-  background-image: url(../img/questioning.png);
-}
-#sapphic {
-  background-image: url(../img/sapphic.png);
-}
-#trans {
-  background-image: url(../img/trans.png);
-}
-#trans-ally {
-  background-image: url(../img/trans-ally.png);
-}
-#uranic {
-  background-image: url(../img/uranic.png);
+@media (min-width: 29rem) and (max-width: 39.99rem) {
+  .flags {
+    --across: 4;
+  }
 }
 
-#bisexual {
-  background-image: url(../img/bisexual.png);
+@media (min-width: 35rem) and (max-width: 39.99rem) {
+  .flags {
+    --across: 5;
+  }
 }
 
-#pansexual {
-  background-image: url(../img/pansexual.png);
+/* With your own colours forced (Windows high contrast, or colours turned off in
+   the browser), backgrounds go and every border looks the same */
+@media (forced-colors: active) {
+  .look,
+  .flag {
+    border-color: Canvas;
+  }
+
+  .look[aria-pressed="true"],
+  .flag[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+
+  .intro__title::after {
+    forced-color-adjust: none;
+  }
 }

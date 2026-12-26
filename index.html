@@ -1,99 +1,125 @@
 <!doctype html>
-
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="css/style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta
+      name="description"
+      content="Split, blend and mix pride flags into one that's all yours, then download it or share a link."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Personal Pride Flags" />
+    <meta
+      property="og:description"
+      content="Split, blend and mix pride flags into one that's all yours, then download it or share a link."
+    />
+    <meta property="og:url" content="https://www.druewilding.com/prideflags/" />
+    <meta property="og:image" content="https://www.druewilding.com/prideflags/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A wall of mixed pride flags, with the title Personal Pride Flags" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="https://unpkg.com/klods-css@2/dist/klods.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
     <title>Personal Pride Flags</title>
-    <link rel="shortcut icon" type="image/png" href="favicon.png" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   </head>
 
   <body>
-    <fieldset>
-      <legend>1. Choose your flags</legend>
-      <div class="flag" id="LGBT" title="LGBT">LGBT</div>
-      <div class="flag" id="progress" title="progress">progress</div>
-      <div class="flag" id="inclusive" title="inclusive">inclusive</div>
-      <!-- L -->
-      <div class="flag" id="lesbian" title="lesbian">lesbian</div>
-      <div class="flag" id="sapphic" title="sapphic">sapphic</div>
-      <!-- G -->
-      <div class="flag" id="gay-men" title="gay men">gay men</div>
-      <div class="flag" id="achillean" title="achillean">achillean</div>
-      <!-- B -->
-      <div class="flag" id="bisexual" title="bisexual">bisexual</div>
-      <div class="flag" id="almondsexual" title="almondsexual">almondsexual</div>
-      <div class="flag" id="berrisexual" title="berrisexual">berrisexual</div>
-      <div class="flag" id="neptunic" title="neptunic">neptunic</div>
-      <div class="flag" id="uranic" title="uranic">uranic</div>
-      <div class="flag" id="abrosexual" title="abrosexual">abrosexual</div>
-      <div class="flag" id="pansexual" title="pansexual">pansexual</div>
-      <div class="flag" id="polysexual" title="polysexual">polysexual</div>
-      <div class="flag" id="omnisexual" title="omnisexual">omnisexual</div>
-      <!-- T -->
-      <div class="flag" id="trans" title="trans">trans</div>
-      <div class="flag" id="non-binary" title="non-binary">non-binary</div>
-      <div class="flag" id="elsegender" title="elsegender">elsegender</div>
-      <div class="flag" id="agender" title="agender">agender</div>
-      <div class="flag" id="bigender" title="bigender">bigender</div>
-      <div class="flag" id="demigender" title="demigender">demigender</div>
-      <div class="flag" id="demiboy" title="demiboy">demiboy</div>
-      <div class="flag" id="demigirl" title="demigirl">demigirl</div>
-      <div class="flag" id="genderqueer" title="genderqueer">genderqueer</div>
-      <div class="flag" id="genderfluid" title="genderfluid">genderfluid</div>
-      <div class="flag" id="genderflux" title="genderflux">genderflux</div>
-      <div class="flag" id="genderfae" title="genderfae">genderfae</div>
-      <div class="flag" id="genderfaun" title="genderfaun">genderfaun</div>
-      <div class="flag" id="genderflor" title="genderflor">genderflor</div>
-      <div class="flag" id="pangender" title="pangender">pangender</div>
-      <!-- Q -->
-      <div class="flag" id="queer" title="queer">queer</div>
-      <div class="flag" id="questioning" title="questioning">questioning</div>
-      <!-- I -->
-      <div class="flag" id="intersex" title="intersex">intersex</div>
-      <!-- A -->
-      <div class="flag" id="asexual" title="asexual">asexual</div>
-      <div class="flag" id="uni-ace" title="uni-ace">uni-ace</div>
-      <div class="flag" id="graysexual" title="graysexual">graysexual</div>
-      <div class="flag" id="demisexual" title="demisexual">demisexual</div>
-      <div class="flag" id="aroace" title="aroace">aroace</div>
-      <div class="flag" id="aromantic" title="aromantic">aromantic</div>
-      <div class="flag" id="grayromantic" title="grayromantic">grayromantic</div>
-      <div class="flag" id="demiromantic" title="demiromantic">demiromantic</div>
-      <!-- + -->
-      <div class="flag" id="polyamorous" title="polyamorous">polyamorous</div>
-      <div class="flag" id="bear" title="bear">bear</div>
-      <div class="flag" id="leather" title="leather">leather</div>
-      <div class="flag" id="ally" title="ally">ally</div>
-      <div class="flag" id="trans-ally" title="trans ally">trans ally</div>
-    </fieldset>
+    <div class="klods-page">
+      <main class="klods-content">
+        <header class="intro">
+          <h1 class="intro__title">Personal Pride Flags</h1>
+          <p class="klods-lead klods-muted">Mix pride flags into one that's all yours</p>
+        </header>
 
-    <fieldset>
-      <legend>2. Try a blend mode</legend>
-      <label><input type="radio" name="blendmode" class="blendmode" value="screen" checked />screen</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="hard-light" />hard-light</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="soft-light" />soft-light</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="overlay" />overlay</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="lighten" />lighten</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="darken" />darken</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="color" />color</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="hue" />hue</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="saturation" />saturation</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="luminosity" />luminosity</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="difference" />difference</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="color-dodge" />color-dodge</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="color-burn" />color-burn</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="multiply" />multiply</label>
-      <label><input type="radio" name="blendmode" class="blendmode" value="exclusion" />exclusion</label>
-    </fieldset>
+        <div class="maker">
+          <section class="maker__pick" aria-labelledby="pick-title">
+            <div class="klods-spread pick__bar">
+              <h2 id="pick-title" class="pick__title">Pick your flags</h2>
+              <input
+                id="search"
+                class="klods-input pick__search"
+                type="search"
+                placeholder="find a flag"
+                aria-label="find a flag"
+              />
+            </div>
+            <ul id="flags" class="flags"></ul>
+            <p id="more" class="klods-help flags__hint" aria-hidden="true">swipe for more →</p>
+            <p id="none" class="klods-muted" hidden>No flag here by that name.</p>
+          </section>
 
-    <div id="result" title="Your personal flag"></div>
+          <section class="maker__flag" aria-label="your flag">
+            <div class="bar">
+              <h2 id="name" class="bar__name" aria-live="polite"></h2>
+              <button id="clear" class="klods-button klods-button--ghost klods-button--sm" type="button">
+                start again
+              </button>
+              <label class="klods-switch">
+                <input id="wave" class="klods-switch__input" type="checkbox" role="switch" />
+                <span class="klods-switch__track"></span>
+                <span class="klods-switch__label">fly it</span>
+              </label>
+            </div>
 
-    <p id="flagname"></p>
+            <div class="stage">
+              <canvas id="stage" class="stage__flag" width="1000" height="600" role="img"></canvas>
+              <p id="empty" class="stage__empty klods-muted" hidden>pick a flag to start</p>
+            </div>
 
-    <script src="js/script.js"></script>
+            <div class="controls">
+              <ol id="picked" class="picked" aria-label="flags in your mix, in order"></ol>
+
+              <div class="klods-cluster klods-cluster--gap-2">
+                <button id="download" class="klods-button klods-button--primary" type="button">download</button>
+                <button id="link" class="klods-button" type="button">copy link</button>
+                <button id="remix" class="klods-button" type="button">remix the look</button>
+                <button id="surprise" class="klods-button klods-button--ghost" type="button">surprise me</button>
+              </div>
+
+              <div class="klods-segmented" role="radiogroup" aria-label="how to mix them">
+                <label class="klods-segmented__option">
+                  <input class="klods-segmented__input" type="radio" name="mode" value="split" />split
+                </label>
+                <label class="klods-segmented__option">
+                  <input class="klods-segmented__input" type="radio" name="mode" value="blend" />blend
+                </label>
+              </div>
+
+              <div id="split-controls" class="controls__mode">
+                <div id="cuts" class="looks" role="group" aria-label="ways to split"></div>
+                <p id="drag-hint" class="klods-help controls__hint"></p>
+                <div class="sliders">
+                  <div id="angle-field" class="klods-field">
+                    <label class="klods-label" for="angle">angle <output id="angle-value" for="angle"></output></label>
+                    <input id="angle" class="klods-input--range" type="range" min="0" max="359" />
+                  </div>
+                  <div class="klods-field">
+                    <label class="klods-label" for="soft">soft edges</label>
+                    <input id="soft" class="klods-input--range" type="range" min="0" max="100" />
+                  </div>
+                </div>
+                <label class="klods-switch">
+                  <input id="fit" class="klods-switch__input" type="checkbox" role="switch" />
+                  <span class="klods-switch__track"></span>
+                  <span class="klods-switch__label">squeeze the whole flag into each piece</span>
+                </label>
+              </div>
+
+              <div id="blend-controls" class="controls__mode" hidden>
+                <div id="blends" class="looks" role="group" aria-label="ways to blend"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="klods-footer klods-text-center">
+        Made by <a class="klods-link" href="https://www.druewilding.com/">Drue Wilding</a>
+      </footer>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
   </body>
 </html>
