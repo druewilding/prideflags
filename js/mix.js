@@ -51,16 +51,19 @@ export const startingMix = {
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-/** A new look, for whichever flags */
+/** A new look, for whichever flags. Always a split: few flags blend well. */
 export function randomLook() {
-  const look = { ...startingMix, mode: Math.random() < 0.75 ? "split" : "blend" };
-  delete look.flags;
-  look.angle = pick([0, 90, DIAGONAL, 360 - DIAGONAL, Math.floor(Math.random() * 360)]);
-  Object.assign(look, pick(cutLooks).set);
-  look.soft = Math.random() < 0.5 ? 20 + Math.floor(Math.random() * 80) : 0;
-  look.fit = Math.random() < 0.5;
-  look.blend = pick(blendNames);
-  return look;
+  const anyAngle = Math.floor(Math.random() * 360);
+  const { cut, angle = pick([0, 90, DIAGONAL, 360 - DIAGONAL]) } = pick(cutLooks).set;
+  return {
+    mode: "split",
+    cut,
+    angle: Math.random() < 0.5 ? angle : anyAngle,
+    soft: Math.random() < 0.5 ? 20 + Math.floor(Math.random() * 80) : 0,
+    fit: Math.random() < 0.5,
+    x: 0.5,
+    y: 0.5,
+  };
 }
 
 /** Two or three different flags */

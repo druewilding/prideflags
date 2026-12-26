@@ -360,5 +360,5 @@ function openLink() {
 window.addEventListener("hashchange", openLink);
 // Something to play with when you arrive
 if (!openLink()) {
-  update({ flags: randomFlags() }, { link: false });
+  update({ ...randomLook(), flags: randomFlags() }, { link: false });
 }
