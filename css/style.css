@@ -276,7 +276,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .look:hover canvas,
   .flag:hover .flag__picture {
-    transform: rotate(-3deg) scale(1.06);
+    transform: scale(1.05);
   }
 }
 
@@ -322,32 +322,6 @@
   .look[aria-pressed="true"],
   .flag[aria-pressed="true"] {
     border-color: Highlight;
-  }
-
-  .klods-switch__track {
-    forced-color-adjust: none;
-    background: Canvas;
-    outline: 1px solid CanvasText;
-  }
-
-  .klods-switch__track::after {
-    background: CanvasText;
-  }
-
-  .klods-switch__input:checked + .klods-switch__track {
-    background: Highlight;
-  }
-
-  .klods-switch__input:checked + .klods-switch__track::after {
-    background: HighlightText;
-  }
-
-  .klods-switch__input:focus-visible + .klods-switch__track {
-    outline: 3px solid Highlight;
-  }
-
-  .klods-segmented__option:has(:checked) {
-    outline: 2px solid Highlight;
   }
 
   .intro__title::after {

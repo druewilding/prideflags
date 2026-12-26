@@ -57,8 +57,8 @@ export function randomLook() {
   delete look.flags;
   look.angle = pick([0, 90, DIAGONAL, 360 - DIAGONAL, Math.floor(Math.random() * 360)]);
   Object.assign(look, pick(cutLooks).set);
-  look.soft = Math.random() < 0.3 ? 20 + Math.floor(Math.random() * 80) : 0;
-  look.fit = Math.random() < 0.4;
+  look.soft = Math.random() < 0.5 ? 20 + Math.floor(Math.random() * 80) : 0;
+  look.fit = Math.random() < 0.5;
   look.blend = pick(blendNames);
   return look;
 }

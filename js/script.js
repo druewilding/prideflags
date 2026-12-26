@@ -12,8 +12,6 @@ flat.width = stage.width;
 flat.height = stage.height;
 
 let mix = { ...startingMix };
-// A made-up mix to look at, until you pick a flag of your own
-let example = false;
 
 // ── Pictures ────────────────────────────────────────────────────────────────
 
@@ -135,8 +133,7 @@ const flagButtons = new Map(
 );
 
 function toggleFlag(id) {
-  const mine = example ? [] : mix.flags;
-  example = false;
+  const mine = mix.flags;
   update({ flags: mine.includes(id) ? mine.filter((other) => other !== id) : [...mine, id] });
 }
 
@@ -144,7 +141,7 @@ const hasCentre = () => ["rings", "pie"].includes(mix.cut);
 
 function showControls() {
   const title = mix.flags.map((id) => names.get(id)).join(" + ");
-  $("name").textContent = title && example ? `how about ${title}?` : title || "your flag";
+  $("name").textContent = title || "your flag";
   stage.setAttribute("aria-label", title ? `${title}, mixed into one flag` : "no flags picked yet");
   $("empty").hidden = mix.flags.length > 0;
 
@@ -173,7 +170,7 @@ function showControls() {
         : "drag the big flag to spin the split";
 
   for (const [id, button] of flagButtons) {
-    button.setAttribute("aria-pressed", !example && mix.flags.includes(id));
+    button.setAttribute("aria-pressed", mix.flags.includes(id));
   }
   for (const id of ["download", "link", "remix", "clear"]) $(id).disabled = !mix.flags.length;
   showPicked();
@@ -199,7 +196,6 @@ function showPicked() {
       earlier.addEventListener("click", () => {
         const order = [...mix.flags];
         [order[i - 1], order[i]] = [order[i], order[i - 1]];
-        example = false;
         update({ flags: order });
         // The list is new, so go back to the same flag's button
         const buttons = list.children[i - 1].querySelectorAll("button");
@@ -207,7 +203,6 @@ function showPicked() {
       });
       remove.setAttribute("aria-label", `take out ${names.get(id)}`);
       remove.addEventListener("click", () => {
-        example = false;
         update({ flags: mix.flags.filter((other) => other !== id) });
         const next = list.children[Math.min(i, list.children.length - 1)];
         (next?.querySelector("[data-do=remove]") ?? $("search")).focus();
@@ -230,11 +225,9 @@ $("wave").addEventListener("change", (event) => {
 
 $("remix").addEventListener("click", () => update(randomLook()));
 $("surprise").addEventListener("click", () => {
-  example = true;
   update({ ...randomLook(), flags: randomFlags() });
 });
 $("clear").addEventListener("click", () => {
-  example = false;
   update({ flags: [] });
 });
 
@@ -342,13 +335,12 @@ document.body.append(toasts);
 function openLink() {
   const linked = fromHash(location.hash);
   if (!linked) return false;
-  example = false;
   update(linked, { link: false });
   return true;
 }
 
 window.addEventListener("hashchange", openLink);
+// Something to play with when you arrive
 if (!openLink()) {
-  example = true;
   update({ flags: randomFlags() }, { link: false });
 }
